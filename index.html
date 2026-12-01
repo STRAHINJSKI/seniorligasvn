@@ -311,6 +311,24 @@ img.crest.lt{background:#fff;border-radius:8px;padding:2px}
 .reds .rule{grid-template-columns:1fr;color:var(--muted);font-size:14px}
 .pokr .photo{width:110px;aspect-ratio:3/4;border-radius:16px;object-fit:cover;object-position:center 20%;border:1px solid var(--line-gold)}
 .post.lead.has-photo{background-size:cover;background-position:center 25%}
+.cd.live{grid-template-columns:1fr 1fr}
+.cd.live a.go{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-decoration:none;border:1px solid var(--line-gold);background:linear-gradient(160deg,rgba(214,169,61,.16),rgba(214,169,61,.04));border-radius:18px;padding:16px 18px;font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(30px,3.2vw,42px);line-height:1;color:var(--gold-hi);transition:background .2s,transform .2s}
+.cd.live a.go small{font-family:var(--f-mono);font-weight:500;font-size:10px;letter-spacing:.18em;color:var(--muted)}
+.cd.live a.go svg{width:22px;height:22px;display:inline-block;vertical-align:middle;margin-left:6px}
+.cd.live a.go:hover{background:linear-gradient(160deg,rgba(214,169,61,.3),rgba(214,169,61,.08));transform:translateY(-2px)}
+.post.launch h3{font-size:clamp(56px,6.4vw,96px);color:var(--gold-hi);line-height:.85}
+.post.potr{min-height:420px;align-content:end;background:radial-gradient(circle at 70% 25%,rgba(214,169,61,.28),transparent 55%),radial-gradient(circle at 10% 100%,rgba(224,48,63,.2),transparent 55%),var(--bg-2);border-color:var(--line-gold)}
+.post.potr.has-photo{background-size:cover;background-position:center 20%}
+.post.potr h3{font-size:clamp(40px,4.4vw,64px);line-height:.9}
+.potr-crest{position:absolute;right:24px;top:24px;width:min(34%,150px);opacity:.95}
+.potr-crest img.crest{width:100%;height:auto;max-width:none}
+.post.potr{min-height:460px}
+.potr-crest img.crest.lt{border-radius:20px;padding:8px}
+.potr-club{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--soft)}
+.potr-stats{display:flex;gap:10px;flex-wrap:wrap}
+.potr-stats div{border:1px solid var(--line-gold);border-radius:16px;padding:10px 16px;background:rgba(8,8,10,.4)}
+.potr-stats b{display:block;font-family:var(--f-display);font-weight:900;font-size:36px;line-height:1;color:var(--gold-hi)}
+.potr-stats small{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 /* donji deo: vajb balon sale (zelena + plava) */
 #raspored{background:radial-gradient(ellipse 55% 50% at 0% 0%,rgba(44,106,224,.10),transparent 70%)}
 #statistika{background:radial-gradient(ellipse 55% 50% at 100% 20%,rgba(31,107,61,.16),transparent 70%)}
@@ -370,7 +388,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-con
         </div>
         <button class="matrix-slot" type="button" aria-label="PRVA SEZONA" title="Klikni"></button>
         <h1>Seven <span class="o">Senior</span><br><span class="g">Liga</span><span style="color:var(--red)">.</span></h1>
-        <p class="lede">Prva sezona lige za seniore. Svih dvanaest ekipa je tu, sistem 5+1 i cela sezona pod balonom, od 28. novembra.</p>
+        <p class="lede">Prva sezona je počela! Dvanaest ekipa, sistem 5+1 i cela sezona pod balonom Balon sale Šumadija.</p>
         <div class="ctas">
           <a class="pill solid" href="#raspored">Raspored <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
           <a class="pill" href="#tabela">Tabela</a>
@@ -426,7 +444,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-con
     <div class="wrap">
       <div class="sec-head">
         <div><span class="mono"><span class="dot"></span>Iz lige</span><h2>Vesti</h2></div>
-        <p>Najave, raspored i sve novo pred prvu sezonu.</p>
+        <p>Rezultati, igrač kola i sve novo iz lige.</p>
       </div>
       <div class="news" id="news"></div>
     </div>
@@ -533,22 +551,8 @@ const RIBBON_B = ["Generalni sponzor SVN7","Šampion dobija trenerke SVN7","Igra
 
 // Vesti: prva je glavna (velika kartica)
 const NEWS = [
-  { tag:"Igrač kola", date:"01.12.2026.", title:"Igrač 1. kola: Nebojša Vukojičić Anjelka",
-    text:"Dva gola u ubedljivoj pobedi Caffe Filke 07 nad Bagremarom (8:1). Anjelka je prvi igrač kola u istoriji lige i dobija kostobrane sa svojom slikom.", photo:"" },
-  { tag:"1. kolo", date:"30.11.2026.", title:"Odigrano prvo kolo",
-    text:"Caffe Filka 07 – Bagremar 8:1, Beverly Freight – Cortech 6:3, Zastava oružje – Hajduk 5:2, MSD – FIAT 2:1, Korman Put – Razbijači 1:0, Kvark – VRN 1:1. Slavković je prvi strelac lige sa 3 gola." },
-  { tag:"Disciplina", date:"30.11.2026.", title:"Tri crvena kartona u prvom kolu",
-    text:"Stojanović i Radić (Korman Put) i Gušani (Razbijači) propuštaju 2. kolo. Crveni karton u ligi znači suspenziju od jednog kola." },
-  { tag:"Ekipe", date:"30.11.2026.", title:"Rush je sada Beverly Freight",
-    text:"Ekipa Rush promenila je ime u Beverly Freight. U ligu je umesto Divostina ušla ekipa Caffe Filka 07." },
-  { tag:"Raspored", date:"30.10.2026.", title:"Žreb je završen, raspored je objavljen",
-    text:"Poznati su parovi svih 11 kola. Ligu 28. novembra otvaraju Korman Put i Razbijači. Posle 11. kola prve četiri ekipe igraju plej-of za šampiona." },
-  { tag:"Ekipe", date:"16.10.2026.", title:"Svih 12 mesta je popunjeno",
-    text:"Prijave su zatvorene. U prvoj sezoni igra dvanaest ekipa iz Kragujevca i okoline." },
-  { tag:"Najava", date:"12.10.2026.", title:"Počinje prva sezona Seven lige za seniore",
-    text:"Dvanaest ekipa i sistem 5+1 u Balon sali Šumadija. Prvo kolo igra se 28. i 29. novembra." },
-  { tag:"Nagrade", date:"06.10.2026.", title:"Predstavljene nagrade za prvu sezonu",
-    text:"Pehari za prva tri mesta, trenerke i dresovi SVN7, 5 gratis termina i pojedinačni trofeji." },
+  { tag:"1. kolo", date:"28/29.11.2026.", title:"Liga je krenula!",
+    text:"31 gol u šest utakmica prvog kola. Caffe Filka 07 je prvi lider posle pobede 8:1 nad Bagremarom." },
 ];
 
 // EKIPE. c1 = glavna boja, c2 = druga boja grba
@@ -905,20 +909,42 @@ function renderFooter(){
   $("#boards").innerHTML = one.repeat(12);
 }
 function renderNews(){
-  const [lead, ...rest] = NEWS;
+  const lead = NEWS[0];
   const tById = id => TEAMS.find(t => t.id === id);
   const dayName = d => ["Ned","Pon","Uto","Sre","Čet","Pet","Sub"][new Date(d).getDay()] + " " + d.slice(8,10) + "." + d.slice(5,7) + ".";
   const r1 = (!DEMO && SCHEDULE[0]) ? `<div class="r1"><div class="r1-h"><span class="mono">1. kolo</span><span class="mono">Balon sala Šumadija</span></div>${SCHEDULE[0].map(([h,a,d],i) => {
       const H = tById(h), A = tById(a); if (!H || !A) return "";
       return `<div class="r1-row"><span class="r1-d mono">${dayName(d)} ${LEAGUE.kickoffTimes[i%3]||""}</span><span class="r1-t">${H.name}${badge(H)}</span><span class="r1-vs">${(m=>m?`<b style="color:var(--fg);font-size:14px">${m[2]}:${m[3]}</b>`:"vs")(getMatch(0,h,a))}</span><span class="r1-t a">${badge(A)}${A.name}</span></div>`;
     }).join("")}</div>` : "";
-  const card = (n, cls="") => `<article class="card post ${cls}${cls&&n.photo?" has-photo":""}"${cls&&n.photo?` style="background-image:linear-gradient(180deg,rgba(8,8,10,.15) 20%,rgba(8,8,10,.92) 75%),url('${n.photo}')"`:""}>${cls ? (n.photo ? "" : `<img class="lead-logo" alt="" src="${LOGO}">${r1}`) : ""}
-    <div class="m"><span class="tag">${n.tag}</span><span class="mono">${n.date}</span></div><h3>${n.title}</h3><p>${n.text}</p></article>`;
-  $("#news").innerHTML = card(lead,"lead") + `<div class="stack">${rest.map(n => card(n)).join("")}</div>`;
+  const leadHtml = `<article class="card post lead launch"><img class="lead-logo" alt="" src="${LOGO}">${r1}
+    <div class="m"><span class="tag red">${lead.tag}</span><span class="mono">${lead.date}</span></div><h3>${lead.title}</h3><p>${lead.text}</p></article>`;
+  let potr = "";
+  if (PLAYER_OF_ROUND){
+    const r = PLAYER_OF_ROUND, t = T[r.team], idx = r.round-1;
+    const pair = (SCHEDULE[idx]||[]).find(([h,g]) => h===r.team || g===r.team), m = pair && getMatch(idx,pair[0],pair[1]);
+    potr = `<article class="card post potr${r.photo?" has-photo":""}"${r.photo?` style="background-image:linear-gradient(180deg,rgba(8,8,10,.05) 30%,rgba(8,8,10,.95) 80%),url('${r.photo}')"`:""}>
+      ${r.photo ? "" : `<div class="potr-crest">${badge(t)}</div>`}
+      <div class="m"><span class="tag">Igrač ${r.round}. kola</span><span class="mono">Kostobrani sa slikom</span></div>
+      <h3>${r.name}</h3>
+      <div class="potr-club">${badge(t)}<span>${t.name}</span></div>
+      <div class="potr-stats">${r.goals!=null?`<div><b>${r.goals}</b><small>${r.goals===1?"gol":"gola"}</small></div>`:""}${m?`<div><b>${m[2]}:${m[3]}</b><small>${T[pair[0]].short} – ${T[pair[1]].short}</small></div>`:""}</div>
+    </article>`;
+  }
+  $("#news").innerHTML = leadHtml + (potr ? `<div class="stack">${potr}</div>` : "");
 }
 function tickCountdown(){
   const diff = LEAGUE.start - Date.now();
-  if (diff <= 0){ $("#cd").innerHTML = `<div style="grid-column:1/-1"><b>Liga je u toku</b><small>Sezona 2026/27</small></div>`; return; }
+  if (diff <= 0){
+    const next = Math.min(playedRounds, SCHEDULE.length-1), dates = [...new Set((SCHEDULE[next]||[]).map(x => x[2]).filter(Boolean))];
+    const fmt = dates.length ? dates.map(d => d.slice(8,10)).join("/") + "." + dates[0].slice(5,7) + "." : "";
+    const lider = playedRounds ? standings()[0].t : null, arrow = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg>`;
+    $(".next .head").innerHTML = `<span class="mono"><span class="dot"></span>Liga je u toku</span><span class="mono">2026/27</span>`;
+    $(".next .face .t").innerHTML = `<span class="mono">Sledeće kolo</span><b class="big">${next+1}. kolo</b><span class="mono">${fmt} · Balon sala <b>Šumadija</b></span>`;
+    const cd = $("#cd"); cd.classList.add("live");
+    cd.innerHTML = `<a class="go" href="#tabela"><small>Posle ${playedRounds}. kola</small>Tabela ${arrow}</a><a class="go" href="#raspored"><small>Sva kola</small>Rezultati ${arrow}</a>`;
+    if (lider) $(".next .foot").innerHTML = `<span class="mono">Lider: <b>${lider.name}</b></span><span class="mono">12 ekipa · 5+1</span>`;
+    return;
+  }
   const s = Math.floor(diff/1000), pad = n => String(n).padStart(2,"0");
   $("[data-cd=d]").textContent = pad(Math.floor(s/86400));
   $("[data-cd=h]").textContent = pad(Math.floor(s%86400/3600));
