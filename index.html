@@ -310,6 +310,9 @@ img.crest.lt{background:#fff;border-radius:8px;padding:2px}
 .reds .sus{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#ff6b76;border:1px solid rgba(224,48,63,.45);border-radius:999px;padding:5px 10px;white-space:nowrap}
 .reds .rule{grid-template-columns:1fr;color:var(--muted);font-size:14px}
 .pokr .photo{width:110px;aspect-ratio:3/4;border-radius:16px;object-fit:cover;object-position:center 20%;border:1px solid var(--line-gold)}
+.pokr:has(.photo.big){grid-template-columns:1fr}
+.pokr .photo.big{width:100%;aspect-ratio:16/10;object-position:center 30%;border-radius:18px;border:0}
+.pokr:has(.photo.big) .who b{font-size:clamp(30px,3vw,40px)}
 .post.lead.has-photo{background-size:cover;background-position:center 25%}
 .cd.live{grid-template-columns:1fr 1fr}
 .cd.live a.go{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-decoration:none;border:1px solid var(--line-gold);background:linear-gradient(160deg,rgba(214,169,61,.16),rgba(214,169,61,.04));border-radius:18px;padding:16px 18px;font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(30px,3.2vw,42px);line-height:1;color:var(--gold-hi);transition:background .2s,transform .2s}
@@ -318,7 +321,7 @@ img.crest.lt{background:#fff;border-radius:8px;padding:2px}
 .cd.live a.go:hover{background:linear-gradient(160deg,rgba(214,169,61,.3),rgba(214,169,61,.08));transform:translateY(-2px)}
 .post.launch h3{font-size:clamp(56px,6.4vw,96px);color:var(--gold-hi);line-height:.85}
 .post.potr{min-height:420px;align-content:end;background:radial-gradient(circle at 70% 25%,rgba(214,169,61,.28),transparent 55%),radial-gradient(circle at 10% 100%,rgba(224,48,63,.2),transparent 55%),var(--bg-2);border-color:var(--line-gold)}
-.post.potr.has-photo{background-size:cover;background-position:center 20%}
+.post.potr.has-photo{background-size:cover;background-position:center 30%;border-color:var(--line)}
 .post.potr h3{font-size:clamp(40px,4.4vw,64px);line-height:.9}
 .potr-no{position:absolute;right:20px;top:10px;font-family:var(--f-display);font-weight:900;font-size:clamp(140px,16vw,220px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(241,210,122,.35)}
 .potr-crest{position:absolute;right:24px;top:24px;width:min(34%,150px);opacity:.95}
@@ -869,7 +872,7 @@ function renderStats(){
     const r = PLAYER_OF_ROUND, rt = T[r.team];
     const idx = r.round-1, pair = (SCHEDULE[idx]||[]).find(([h,g]) => h===r.team || g===r.team);
     const m = pair && getMatch(idx,pair[0],pair[1]);
-    const pic = r.photo ? `<img class="photo" src="${r.photo}" alt="${r.name}">` : `<div class="jersey">${jersey(rt, r.number ?? "")}</div>`;
+    const pic = r.photo ? `<img class="photo big" src="${r.photo}" alt="${r.name}">` : `<div class="jersey">${jersey(rt, r.number ?? "")}</div>`;
     $("#pokr").innerHTML = `<h3>Igrač ${r.round}. kola <span class="tag">Kostobrani</span></h3>
       <div class="pokr">${pic}
         <div class="who"><b>${r.name}</b><span>${rt.name}</span></div>
@@ -923,9 +926,9 @@ function renderNews(){
   if (PLAYER_OF_ROUND){
     const r = PLAYER_OF_ROUND, t = T[r.team], idx = r.round-1;
     const pair = (SCHEDULE[idx]||[]).find(([h,g]) => h===r.team || g===r.team), m = pair && getMatch(idx,pair[0],pair[1]);
-    potr = `<article class="card post potr${r.photo?" has-photo":""}"${r.photo?` style="background-image:linear-gradient(180deg,rgba(8,8,10,.05) 30%,rgba(8,8,10,.95) 80%),url('${r.photo}')"`:""}>
+    potr = `<article class="card post potr${r.photo?" has-photo":""}"${r.photo?` style="background-image:linear-gradient(180deg,rgba(8,8,10,0) 45%,rgba(8,8,10,.88) 82%),url('${r.photo}')"`:""}>
       ${r.photo ? "" : `<div class="potr-no">${(r.number ?? "")}</div>`}
-      <div class="m"><span class="tag">Igrač ${r.round}. kola</span><span class="mono">Kostobrani sa slikom</span></div>
+      <div class="m"><span class="tag">Igrač ${r.round}. kola</span></div>
       <h3>${r.name}</h3>
       <div class="potr-club">${badge(t)}<span>${t.name}</span></div>
       <div class="potr-stats">${r.goals!=null?`<div><b>${r.goals}</b><small>${r.goals===1?"gol":"gola"}</small></div>`:""}${m?`<div><b>${m[2]}:${m[3]}</b><small>${T[pair[0]].short} – ${T[pair[1]].short}</small></div>`:""}</div>
