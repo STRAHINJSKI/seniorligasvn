@@ -333,6 +333,33 @@ img.crest.lt{background:#fff;border-radius:8px;padding:2px}
 .potr-stats div{border:1px solid var(--line-gold);border-radius:16px;padding:10px 16px;background:rgba(8,8,10,.4)}
 .potr-stats b{display:block;font-family:var(--f-display);font-weight:900;font-size:36px;line-height:1;color:var(--gold-hi)}
 .potr-stats small{font-family:var(--f-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.std tr.trow{cursor:pointer}
+.std tr.trow:focus-visible{outline:2px solid var(--gold-hi);outline-offset:-2px}
+.team-cell .chev{width:16px;height:16px;color:var(--muted);margin-left:2px;transition:transform .25s,color .2s;flex:none}
+.std tr.trow:hover .chev{color:var(--gold-hi)}
+.std tr.trow[aria-expanded=true]{background:rgba(214,169,61,.07)}
+.std tr.trow[aria-expanded=true] .chev{transform:rotate(180deg);color:var(--gold-hi)}
+.std tr.trow[aria-expanded=true] td{border-bottom-color:transparent}
+.std tr.roster-row > td{padding:0 6px 18px;text-align:left;background:rgba(214,169,61,.04);border-bottom:1px solid var(--line-gold)}
+.roster-in{position:sticky;left:6px;max-width:100%;animation:rIn .3s ease}
+@keyframes rIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.r-head{display:flex;align-items:center;gap:12px;padding:6px 8px 14px}
+.r-head b{font-family:var(--f-display);font-weight:900;font-size:26px;text-transform:uppercase;color:var(--fg)}
+.r-head .mono{margin-left:auto}
+.r-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.r-list li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(8,8,10,.35)}
+.r-no{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-gold);font-family:var(--f-mono);font-size:12px;color:var(--gold-hi)}
+.r-no:empty{border-style:dashed;border-color:var(--line)}
+.r-nm{min-width:0}
+.r-nm b{display:block;font-weight:700;font-size:14px;color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-nm small{font-size:12px;color:var(--muted)}
+.r-tags{display:flex;gap:5px;align-items:center}
+.r-tags i{font-style:normal;font-family:var(--f-mono);font-size:10px;letter-spacing:.08em;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.r-gk{border:1px solid rgba(44,106,224,.6);color:#8fb0ff}
+.r-c{border:1px solid var(--line-gold);color:var(--gold-hi)}
+.r-g{background:rgba(214,169,61,.16);color:var(--gold-hi)}
+.r-rc{width:10px;height:14px;padding:0!important;border-radius:2px!important;background:var(--red)}
+.r-empty{margin:0;padding:8px;color:var(--muted)}
 /* donji deo: vajb balon sale (zelena + plava) */
 #raspored{background:radial-gradient(ellipse 55% 50% at 0% 0%,rgba(44,106,224,.10),transparent 70%)}
 #statistika{background:radial-gradient(ellipse 55% 50% at 100% 20%,rgba(31,107,61,.16),transparent 70%)}
@@ -555,8 +582,8 @@ const RIBBON_B = ["Generalni sponzor SVN7","Šampion dobija trenerke SVN7","Igra
 
 // Vesti: prva je glavna (velika kartica)
 const NEWS = [
-  { tag:"1. kolo", date:"28/29.11.2026.", title:"Liga je krenula!",
-    text:"31 gol u šest utakmica prvog kola. Caffe Filka 07 je prvi lider posle pobede 8:1 nad Bagremarom." },
+  { tag:"2. kolo", date:"05.12.2026.", title:"Liga je krenula!",
+    text:"Kvark je u subotu deklasirao Cortech 13:1, a Pantović je dao 6 golova i preuzeo vrh liste strelaca. Beverly Freight je slavio 9:2 protiv Bagremara, VRN 6:1 protiv Razbijača. Nedeljni mečevi 2. kola igraju se 6.12." },
 ];
 
 // EKIPE. c1 = glavna boja, c2 = druga boja grba
@@ -600,6 +627,7 @@ const TEAMS = DEMO ? DEMO_TEAMS : REAL_TEAMS;
 // Prazan niz ili null golovi = utakmica još nije odigrana. U DEMO režimu se generiše primer.
 let RESULTS = [
   [[1,12,1,0], [2,11,2,5], [3,10,2,1], [4,9,8,1], [5,8,6,3], [6,7,1,1]],   // 1. kolo
+  [[12,7,1,6], [8,6,1,13], [9,5,2,9]],                                     // 2. kolo – subota 5.12. (nedelja uskoro)
 ];
 
 // Strelci, igrač meseca i igrač kola – prazno dok sezona ne počne
@@ -623,15 +651,27 @@ if (DEMO) PLAYER_OF_MONTH = {
 
 // STRELCI (zbir golova kroz sva kola)
 if (!DEMO) SCORERS = [
-  { name:"Slavković",                    team:"filka",     goals:3 },
+  { name:"Pantović",                     team:"kvark",     goals:6 },
+  { name:"Đorđe Slavković",              team:"filka",     goals:3 },
+  { name:"Jovan Brdar",                  team:"beverly",   goals:3 },
+  { name:"Veljković",                    team:"kvark",     goals:3 },
+  { name:"Božović",                      team:"kvark",     goals:3 },
   { name:"Nebojša Vukojičić „Anjelka”",  team:"filka",     goals:2 },
   { name:"Mita",                         team:"filka",     goals:2 },
   { name:"Goran Savić",                  team:"beverly",   goals:2 },
+  { name:"Stefan Milosavljević",         team:"beverly",   goals:2 },
+  { name:"Stefan Arsenijević",           team:"beverly",   goals:2 },
   { name:"Ilić",                         team:"corteh",    goals:2 },
-  { name:"Đorđević",                     team:"filka",     goals:1 },
+  { name:"Marko Milenić",                team:"vrn",       goals:2 },
+  { name:"Vranić",                       team:"vrn",       goals:2 },
+  { name:"Pavle Đorđević",               team:"filka",     goals:1 },
   { name:"Darko Smolović",               team:"beverly",   goals:1 },
-  { name:"Jovan Brdar",                  team:"beverly",   goals:1 },
   { name:"Dušan Rakić",                  team:"beverly",   goals:1 },
+  { name:"Ranko Miletić",                team:"beverly",   goals:1 },
+  { name:"Nikola Nikolić",               team:"beverly",   goals:1 },
+  { name:"Stefan Živković",              team:"vrn",       goals:1 },
+  { name:"Ognjen Nešković",              team:"vrn",       goals:1 },
+  { name:"Darko Radević",                team:"vrn",       goals:1 },
   { name:"Nedović",                      team:"zastava",   goals:1 },
   { name:"Ljujić",                       team:"zastava",   goals:1 },
   { name:"Lepović",                      team:"zastava",   goals:1 },
@@ -640,23 +680,71 @@ if (!DEMO) SCORERS = [
   { name:"Nikolić",                      team:"msd",       goals:1 },
   { name:"Đalović",                      team:"msd",       goals:1 },
   { name:"Jovanović",                    team:"koorman",   goals:1 },
-  { name:"Lazović",                      team:"hajduk",    goals:1 },
-  { name:"Janković",                     team:"hajduk",    goals:1 },
+  { name:"Nikola Lazović",               team:"hajduk",    goals:1 },
+  { name:"Strahinja Janković",           team:"hajduk",    goals:1 },
   { name:"Bajović",                      team:"fiat",      goals:1 },
-  { name:"Karanović",                    team:"bagremar",  goals:1 },
+  { name:"Nikola Karanović",             team:"bagremar",  goals:1 },
+  { name:"Lazar Petrović",               team:"bagremar",  goals:1 },
+  { name:"Ilija Srećković",              team:"bagremar",  goals:1 },
   { name:"Tankosić",                     team:"corteh",    goals:1 },
+  { name:"Mujović",                      team:"corteh",    goals:1 },
   { name:"Dragutinović",                 team:"kvark",     goals:1 },
-  { name:"Vranić",                       team:"vrn",       goals:1 },
 ];
+
+// SPISKOVI IGRAČA – klik na ekipu u tabeli otvara spisak. n = broj na dresu, gk = golman, c = kapiten, nick = nadimak
+const ROSTERS = {
+  koorman: [
+    {n:1, name:"Aleksa Stojanović", gk:1}, {n:23, name:"Dragan Premožić", gk:1}, {name:"Rade Janković", gk:1},
+    {n:5, name:"Veljko Stalević"}, {n:6, name:"Vasilije Jovanović"}, {n:7, name:"Dejan Pavlović"}, {n:8, name:"Nemanja Đurđević"},
+    {n:9, name:"Mateja Veselinović"}, {n:11, name:"Đorđe Jovanović", c:1}, {n:15, name:"Goran Jovanović"}, {n:22, name:"Andrija Marković"},
+    {n:77, name:"Stefan Radić"}, {name:"Andrej Spasojević"}, {name:"Todor Cicić"}, {name:"Mladen Ristić"},
+    {name:"Aleksandar Mihajlović"}, {name:"Darko Radojević"}, {name:"Marko Ljubić"},
+  ],
+  hajduk: [
+    {name:"Saša Joksimović"}, {name:"Bojan Joksimović"}, {name:"Lazar Živić"}, {name:"Dušan Živić"}, {name:"Strahinja Janković"},
+    {name:"Đorđe Đorić"}, {name:"Željko Stojanović"}, {name:"Željko Milovanović"}, {name:"Nikola Lazović"}, {name:"Dimitrije Šurlan"},
+    {name:"Andrija Radojičić"}, {name:"Predrag Pavlović"}, {name:"Bogdan Jakovljević"}, {name:"Stefan Jovanović"}, {name:"Murat Mahmutović"},
+    {name:"Goran Bušić"}, {name:"Jovan Matić"}, {name:"Dušan Milovanović"}, {name:"David Blagojević"}, {name:"Nikola Petrović"},
+  ],
+  filka: [
+    {name:"Milan Milić"}, {name:"Pavle Đorđević"}, {name:"Dušan Petrović"}, {name:"Ivan Petrović"}, {name:"Miroslav Jokić"},
+    {name:"Nebojša Vukojičić", nick:"Anjelka"}, {name:"Đorđe Slavković"}, {name:"Miloš Kocić"}, {name:"Dimitrije Stojanov"}, {name:"Aleksandar Dimitrijević"},
+  ],
+  beverly: [
+    {n:1, name:"Stefan Arsenijević"}, {n:2, name:"Luka Željković", gk:1}, {n:5, name:"Ranko Miletić"}, {n:7, name:"Stefan Milosavljević"},
+    {n:10, name:"Jovan Brdar"}, {n:14, name:"Filip Matović"}, {n:15, name:"Dušan Rakić"}, {n:17, name:"Gavrilo Nikčević"},
+    {n:21, name:"Goran Savić"}, {n:32, name:"Veljko Milovanović"}, {n:76, name:"Darko Smolović"}, {n:99, name:"Nikola Nikolić"},
+  ],
+  vrn: [
+    {name:"Miloš Lazović"}, {name:"Janko Jurišević"}, {name:"Andreja Đorđević"}, {name:"Bojan Mandić"}, {name:"Danilo Đuričić"},
+    {name:"Darko Radević"}, {name:"Dejan Dimitrijević"}, {name:"Đorđe Trijović"}, {name:"Luka Vranić"}, {name:"Aleksandar Đorđević"},
+    {name:"Matija Vranić"}, {name:"Ognjen Nešković"}, {name:"Marko Milenić"}, {name:"Stefan Živković"}, {name:"Filip Manetić"},
+    {name:"Marko Marković"}, {name:"Darko Vranić"}, {name:"Vladica Momčilović"},
+  ],
+  bagremar: [
+    {name:"Lazar Tomić"}, {name:"Srđan Dimitrijević"}, {name:"Vladimir Jošović"}, {name:"Dušan Cakić"}, {name:"Nikola Milovanović"},
+    {name:"Lazar Petrović"}, {name:"Robert Isailović"}, {name:"Dušan Vulović"}, {name:"Petar Maslak"}, {name:"Nikola Arsenijević"},
+    {name:"Boris Dobrić"}, {name:"Nemanja Branković"}, {name:"Nikola Karanović"}, {name:"Andrija Vukićević"}, {name:"Ilija Srećković"},
+    {name:"Nenad Jovanović"}, {name:"Marko Bulatović"},
+  ],
+  razbijaci: [
+    {n:1, name:"Mladen Simić", nick:"Mlađa"}, {n:2, name:"Slobodan Živanović", nick:"Ćela"}, {n:3, name:"Stefan Janić"},
+    {n:6, name:"Nemanja Beloica", nick:"Beli"}, {n:7, name:"Petar Nedeljković", nick:"Pera"}, {n:8, name:"Dimitrije Kebara", nick:"Kića"},
+    {n:9, name:"Darko Beloica"}, {n:10, name:"Dragan Petrović", nick:"Draganče"}, {n:11, name:"Bojan Maraš"}, {n:13, name:"Nikola Gačević"},
+    {n:14, name:"Sabedin Gusani"}, {n:16, name:"Srećko Đoković"}, {n:17, name:"Stefan Đokić", nick:"Japi"}, {n:18, name:"Dragan Stefanović", nick:"Draganče"},
+    {n:19, name:"Stefan Jovanović"}, {n:20, name:"Stefan Đalović"}, {n:22, name:"Đorđe Pantović"}, {n:23, name:"Nikola Jevtić", nick:"Karas"},
+    {n:24, name:"Branislav Tanasijević", nick:"Bane"}, {n:25, name:"David Antonijević"},
+  ],
+};
 
 // IGRAČ KOLA (photo = slika igrača kao data:image/... ili putanja do fajla; prazno = dres)
 if (!DEMO) PLAYER_OF_ROUND = { round:1, name:"Nebojša Vukojičić „Anjelka”", team:"filka", goals:2, number:"★", photo:"img/igrac-kola-1.jpg" };
 
 // CRVENI KARTONI – crveni karton = suspenzija 1 kolo (igrač ne igra sledeće kolo)
 const RED_CARDS = [
-  { name:"Stojanović (golman)", team:"koorman",   round:1 },
-  { name:"Radić",               team:"koorman",   round:1 },
-  { name:"Gušani",              team:"razbijaci", round:1 },
+  { name:"Aleksa Stojanović (golman)", team:"koorman",   round:1 },
+  { name:"Stefan Radić",               team:"koorman",   round:1 },
+  { name:"Sabedin Gusani",             team:"razbijaci", round:1 },
 ];
 
 if (DEMO) PLAYER_OF_ROUND = { round:6, name:"Marko Petrović", team:"ver", number:9, goals:4, assists:1 };
@@ -792,23 +880,58 @@ function renderTable(){
       : `<tr class="empty"><td class="pos"><span>${i+1}</span></td><td class="team"><div class="slot"><i></i>Ekipa uskoro</div></td>${dash}</tr>`).join("");
     return;
   }
-  $("#tbl-eyebrow").textContent = playedRounds ? `Posle ${playedRounds}. kola` : "Pre početka sezone";
+  $("#tbl-eyebrow").textContent = !playedRounds ? "Pre početka sezone" : (lastRound+1 > playedRounds ? `Posle ${playedRounds}. kola · ${lastRound+1}. kolo u toku` : `Posle ${playedRounds}. kola`) + " · klikni na ekipu za spisak igrača";
   $("#standings").innerHTML = standings().map((x,i) => {
     const f = x.form.slice(-5); while (f.length<5) f.unshift("");
-    return `<tr class="z${i+1}">
+    return `<tr class="z${i+1} trow" data-team="${x.t.id}" tabindex="0" role="button" aria-expanded="false">
       <td class="pos"><span>${i+1}</span></td>
-      <td class="team"><div class="team-cell">${badge(x.t)}<span>${x.t.name}</span></div></td>
+      <td class="team"><div class="team-cell">${badge(x.t)}<span>${x.t.name}</span><svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg></div></td>
       <td>${x.u}</td><td>${x.p}</td><td>${x.n}</td><td>${x.i}</td>
       <td class="hide-sm">${x.dg}</td><td class="hide-sm">${x.pg}</td>
       <td class="gd ${x.gr>0?"plus":x.gr<0?"minus":""}">${x.gr>0?"+":""}${x.gr}</td>
       <td class="pts">${x.bod}</td>
       <td class="hide-sm"><div class="form">${f.map(c => `<i class="${c}" title="${{P:"Pobeda",N:"Nerešeno",I:"Poraz"}[c]||""}"></i>`).join("")}</div></td>
-    </tr>`;
+    </tr><tr class="roster-row" data-for="${x.t.id}" hidden><td colspan="11"><div class="roster-in">${rosterHtml(x.t)}</div></td></tr>`;
   }).join("");
+  const fit = () => { const w = $(".table-shell").clientWidth - 12; $$(".roster-in").forEach(el => el.style.width = w + "px"); };
+  fit(); addEventListener("resize", fit);
+  const toggle = tr => {
+    const row = tr.nextElementSibling, open = row.hidden;
+    $$("#standings .trow[aria-expanded=true]").forEach(o => { if (o !== tr){ o.setAttribute("aria-expanded","false"); o.nextElementSibling.hidden = true; } });
+    row.hidden = !open; tr.setAttribute("aria-expanded", open);
+  };
+  $$("#standings .trow").forEach(tr => {
+    tr.onclick = () => toggle(tr);
+    tr.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); toggle(tr); } };
+  });
+}
+
+function rosterHtml(t){
+  const list = (typeof ROSTERS !== "undefined" && ROSTERS[t.id]) || [];
+  if (!list.length) return `<p class="r-empty">Spisak igrača ${t.name} stiže uskoro.</p>`;
+  const sur = x => x.replace(/[„”"]/g,"").trim().split(/\s+/);
+  const goalsOf = pl => {
+    let g = 0;
+    for (const sc of SCORERS.filter(s => s.team === t.id)){
+      const parts = sur(sc.name), last = parts.filter(w => !/^[A-ZČĆŠĐŽ][a-zčćšđž]+$/.test(w) || true).pop();
+      const hits = list.filter(p => sur(p.name).pop() === sur(sc.name.split("„")[0]).pop());
+      const full = sur(sc.name.split("„")[0]).length > 1;
+      if (full ? sc.name.split("„")[0].trim() === pl.name : (hits.length === 1 && hits[0] === pl)) g += sc.goals;
+    }
+    return g;
+  };
+  const reds = (typeof RED_CARDS !== "undefined" ? RED_CARDS : []).filter(c => c.team === t.id).map(c => c.name.replace(/\s*\(.*\)/,""));
+  const rows = list.slice().sort((a,b) => (b.gk||0)-(a.gk||0) || (a.n ?? 999)-(b.n ?? 999) || a.name.localeCompare(b.name,"sr")).map(pl => {
+    const g = goalsOf(pl), rc = reds.includes(pl.name);
+    return `<li><span class="r-no">${pl.n ?? ""}</span><span class="r-nm"><b>${pl.name}</b>${pl.nick ? `<small>„${pl.nick}”</small>` : ""}</span>
+      <span class="r-tags">${pl.gk ? `<i class="r-gk">GK</i>` : ""}${pl.c ? `<i class="r-c">C</i>` : ""}${g ? `<i class="r-g">${g} ${g===1?"gol":"gola"}</i>` : ""}${rc ? `<i class="r-rc" title="Crveni karton"></i>` : ""}</span></li>`;
+  }).join("");
+  return `<div class="r-head">${badge(t)}<b>${t.name}</b><span class="mono">${list.length} igrača</span></div><ul class="r-list">${rows}</ul>`;
 }
 
 /* ---------- raspored ---------- */
-let curRound = Math.min(Math.max(playedRounds-1,0), SCHEDULE.length-1);
+const lastRound = Math.max(0, ...SCHEDULE.map((r,ri) => r.some(([h,g]) => getMatch(ri,h,g)) ? ri : -1));
+let curRound = Math.min(lastRound, SCHEDULE.length-1);
 const PO = SCHEDULE.length;   // indeks dugmeta za plej-of
 function renderRounds(){
   if (!SCHEDULE.length){ $("#rounds").hidden = true; return; }
@@ -916,9 +1039,9 @@ function renderNews(){
   const lead = NEWS[0];
   const tById = id => TEAMS.find(t => t.id === id);
   const dayName = d => ["Ned","Pon","Uto","Sre","Čet","Pet","Sub"][new Date(d).getDay()] + " " + d.slice(8,10) + "." + d.slice(5,7) + ".";
-  const r1 = (!DEMO && SCHEDULE[0]) ? `<div class="r1"><div class="r1-h"><span class="mono">1. kolo</span><span class="mono">Balon sala Šumadija</span></div>${SCHEDULE[0].map(([h,a,d],i) => {
+  const r1 = (!DEMO && SCHEDULE[0]) ? `<div class="r1"><div class="r1-h"><span class="mono">${lastRound+1}. kolo</span><span class="mono">Balon sala Šumadija</span></div>${SCHEDULE[lastRound].map(([h,a,d],i) => {
       const H = tById(h), A = tById(a); if (!H || !A) return "";
-      return `<div class="r1-row"><span class="r1-d mono">${dayName(d)} ${LEAGUE.kickoffTimes[i%3]||""}</span><span class="r1-t">${H.name}${badge(H)}</span><span class="r1-vs">${(m=>m?`<b style="color:var(--fg);font-size:14px">${m[2]}:${m[3]}</b>`:"vs")(getMatch(0,h,a))}</span><span class="r1-t a">${badge(A)}${A.name}</span></div>`;
+      return `<div class="r1-row"><span class="r1-d mono">${dayName(d)} ${LEAGUE.kickoffTimes[i%3]||""}</span><span class="r1-t">${H.name}${badge(H)}</span><span class="r1-vs">${(m=>m?`<b style="color:var(--fg);font-size:14px">${m[2]}:${m[3]}</b>`:"vs")(getMatch(lastRound,h,a))}</span><span class="r1-t a">${badge(A)}${A.name}</span></div>`;
     }).join("")}</div>` : "";
   const leadHtml = `<article class="card post lead launch"><img class="lead-logo" alt="" src="${LOGO}">${r1}
     <div class="m"><span class="tag red">${lead.tag}</span><span class="mono">${lead.date}</span></div><h3>${lead.title}</h3><p>${lead.text}</p></article>`;
