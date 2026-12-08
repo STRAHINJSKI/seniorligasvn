@@ -765,10 +765,8 @@ if (!DEMO) PLAYER_OF_ROUND = { round:2, name:"Nikola Pantović", team:"kvark", g
 
 // CRVENI KARTONI – crveni karton = suspenzija 1 kolo (igrač ne igra sledeće kolo)
 const RED_CARDS = [
-  { name:"Aleksa Stojanović (golman)", team:"koorman",   round:1 },
-  { name:"Stefan Radić",               team:"koorman",   round:1 },
-  { name:"Sabedin Gusani",             team:"razbijaci", round:1 },
-];
+  // { name:"Ime Prezime", team:"idEkipe", round:3 },
+]
 
 if (DEMO) PLAYER_OF_ROUND = { round:6, name:"Marko Petrović", team:"ver", number:9, goals:4, assists:1 };
 
@@ -1051,6 +1049,7 @@ function renderStats(){
       btn.onclick = () => { const open = btn.dataset.open !== "1"; $$("#scorers .more").forEach(li => li.hidden = !open); btn.dataset.open = open ? "1" : "0"; btn.textContent = open ? "Prikaži manje" : `Svi strelci (${sc.length})`; }; }
   }
   const reds = typeof RED_CARDS !== "undefined" ? RED_CARDS : [];
+  $("#reds").closest(".card").hidden = !reds.length;
   $("#reds").innerHTML = (reds.length ? reds.map(c => `<li><span class="rc"></span>${badge(T[c.team])}<div><b>${c.name}</b><small>${T[c.team].name} · ${c.round}. kolo</small></div><span class="sus">Ne igra ${c.round+1}. kolo</span></li>`).join("") : `<li class="rule">Bez crvenih kartona.</li>`)
     + `<li class="rule">Crveni karton = suspenzija od jednog kola.</li>`;
 }
