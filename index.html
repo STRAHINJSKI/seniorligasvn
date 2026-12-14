@@ -595,8 +595,8 @@ const RIBBON_B = ["Generalni sponzor SVN7","Šampion dobija trenerke SVN7","Igra
 
 // Vesti: prva je glavna (velika kartica)
 const NEWS = [
-  { tag:"2. kolo", date:"05/06.12.2026.", title:"Liga je krenula!",
-    text:"Kvark je deklasirao Cortech 13:1, a Pantović je dao 6 golova i vodi na listi strelaca. Beverly Freight je jedini sa dve pobede (9:2 protiv Bagremara). U nedelju: FIAT – Filka 1:6, Zastava oružje – MSD 6:4, Korman Put – Hajduk 2:1." },
+  { tag:"3. kolo", date:"12.12.2026.", title:"Liga je krenula!",
+    text:"Subota 3. kola: Zastava oružje je skinula Caffe Filku sa vrha (2:1), Korman Put je slavio na terenu MSD-a 2:1, a Hajduk je upisao prvu pobedu, 2:0 protiv Razbijača." },
 ];
 
 // EKIPE. c1 = glavna boja, c2 = druga boja grba
@@ -641,6 +641,7 @@ const TEAMS = DEMO ? DEMO_TEAMS : REAL_TEAMS;
 let RESULTS = [
   [[1,12,1,0], [2,11,2,5], [3,10,2,1], [4,9,8,1], [5,8,6,3], [6,7,1,1]],   // 1. kolo
   [[12,7,1,6], [8,6,1,13], [9,5,2,9], [10,4,1,6], [11,3,6,4], [1,2,2,1]],   // 2. kolo
+  [[2,12,2,0], [3,1,1,2], [4,11,1,2]],                                     // 3. kolo – subota 12.12. (nedelja uskoro)
 ];
 
 // Strelci, igrač meseca i igrač kola – prazno dok sezona ne počne
@@ -677,6 +678,9 @@ const GOALS = {
   "2-9-5":  { h:[["Lazar Petrović",1],["Ilija Srećković",1]], a:[["Jovan Brdar",2],["Stefan Milosavljević",2],["Stefan Arsenijević",2],["Ranko Miletić",1],["Nikola Nikolić",1],["autogol",1]] },
   "2-10-4": { h:[["Filip Bajović",1]], a:[["Pavle Đorđević",2],["Miloš Jotović",1],["Đorđe Slavković",1],["autogol",2]] },
   "2-11-3": { h:[["Miloš Lepović",2],["Boško Mišković",1],["Željko Mijatović",1],["Marko Sretenović",1],["Nikola Veljović",1]], a:[["Nikola Raković",2],["Lazar Živković",1],["David Nikolić",1]] },
+  "3-2-12": { h:[["Saša Joksimović",1],["Predrag Pavlović",1]], a:[] },
+  "3-3-1":  { h:[["Nikola Raković",1]], a:[["Stefan Radić",1],["Aleksandar Mihajlović",1]] },
+  "3-4-11": { h:[["Aleksandar Dimitrijević",1]], a:[["Marko Sretenović",1],["Stefan Jeftović",1]] },
   "2-1-2":  { h:[["Nemanja Đurđević",1],["Mladen Ristić",1]], a:[["Andrija Radojičić",1]] },
 };
 if (!DEMO){
