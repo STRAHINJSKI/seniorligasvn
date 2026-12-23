@@ -328,6 +328,8 @@ img.crest.lt{background:#fff;border-radius:8px;padding:2px}
 .potr-crest img.crest{width:100%;height:auto;max-width:none}
 .post.potr{min-height:460px}
 .potr-crest img.crest.lt{border-radius:20px;padding:8px}
+.potr-note{margin:0;color:var(--fg);font-weight:600;max-width:40ch}
+.pokr .who .note{margin:8px 0 0;color:var(--soft);font-size:15px}
 .potr-club{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--soft)}
 .potr-stats{display:flex;gap:10px;flex-wrap:wrap}
 .potr-stats div{border:1px solid var(--line-gold);border-radius:16px;padding:10px 16px;background:rgba(8,8,10,.4)}
@@ -595,8 +597,8 @@ const RIBBON_B = ["Generalni sponzor SVN7","Šampion dobija trenerke SVN7","Igra
 
 // Vesti: prva je glavna (velika kartica)
 const NEWS = [
-  { tag:"3. kolo", date:"12.12.2026.", title:"Liga je krenula!",
-    text:"Subota 3. kola: Zastava oružje je skinula Caffe Filku sa vrha (2:1), Korman Put je slavio na terenu MSD-a 2:1, a Hajduk je upisao prvu pobedu, 2:0 protiv Razbijača." },
+  { tag:"3. kolo", date:"12/13.12.2026.", title:"Liga je krenula!",
+    text:"Zastava oružje i Korman Put su jedini sa tri pobede. Korman Put je savladao MSD golom Stefana Radića Bekeleta sa pola terena pod rašlje. U nedelju: Beverly – FIAT 8:5 (Tanasijević 4 gola za FIAT), Kvark – Bagremar 4:2, VRN – Cortech 1:2." },
 ];
 
 // EKIPE. c1 = glavna boja, c2 = druga boja grba
@@ -641,7 +643,7 @@ const TEAMS = DEMO ? DEMO_TEAMS : REAL_TEAMS;
 let RESULTS = [
   [[1,12,1,0], [2,11,2,5], [3,10,2,1], [4,9,8,1], [5,8,6,3], [6,7,1,1]],   // 1. kolo
   [[12,7,1,6], [8,6,1,13], [9,5,2,9], [10,4,1,6], [11,3,6,4], [1,2,2,1]],   // 2. kolo
-  [[2,12,2,0], [3,1,1,2], [4,11,1,2]],                                     // 3. kolo – subota 12.12. (nedelja uskoro)
+  [[2,12,2,0], [3,1,1,2], [4,11,1,2], [5,10,8,5], [6,9,4,2], [7,8,1,2]],   // 3. kolo
 ];
 
 // Strelci, igrač meseca i igrač kola – prazno dok sezona ne počne
@@ -681,6 +683,9 @@ const GOALS = {
   "3-2-12": { h:[["Saša Joksimović",1],["Predrag Pavlović",1]], a:[] },
   "3-3-1":  { h:[["Nikola Raković",1]], a:[["Stefan Radić",1],["Aleksandar Mihajlović",1]] },
   "3-4-11": { h:[["Aleksandar Dimitrijević",1]], a:[["Marko Sretenović",1],["Stefan Jeftović",1]] },
+  "3-5-10": { h:[["Nikola Nikolić",2],["Jovan Brdar",2],["Filip Matović",2],["Dušan Rakić",1],["autogol",1]], a:[["Igor Tanasijević",4],["Branislav Timotijević",1]] },
+  "3-6-9":  { h:[["Uroš Nedeljković",2],["Goran Baroš",1],["Stefan Božović",1]], a:[["Dušan Cakić",1],["Nenad Jovanović",1]] },
+  "3-7-8":  { h:[["Andreja Đorđević „Ane”",1]], a:[["Ilić",1],["Kostić",1]] },
   "2-1-2":  { h:[["Nemanja Đurđević",1],["Mladen Ristić",1]], a:[["Andrija Radojičić",1]] },
 };
 if (!DEMO){
@@ -701,7 +706,7 @@ const ROSTERS = {
     {n:1, name:"Aleksa Stojanović", gk:1}, {n:23, name:"Dragan Premožić", gk:1}, {name:"Rade Janković", gk:1},
     {n:5, name:"Veljko Stalević"}, {n:6, name:"Vasilije Jovanović"}, {n:7, name:"Dejan Pavlović"}, {n:8, name:"Nemanja Đurđević"},
     {n:9, name:"Mateja Veselinović"}, {n:11, name:"Đorđe Jovanović", c:1}, {n:15, name:"Goran Jovanović"}, {n:22, name:"Andrija Marković"},
-    {n:77, name:"Stefan Radić"}, {name:"Andrej Spasojević"}, {name:"Todor Cicić"}, {name:"Mladen Ristić"},
+    {n:77, name:"Stefan Radić", nick:"Bekele"}, {name:"Andrej Spasojević"}, {name:"Todor Cicić"}, {name:"Mladen Ristić"},
     {name:"Aleksandar Mihajlović"}, {name:"Darko Radojević"}, {name:"Marko Ljubić"},
   ],
   hajduk: [
@@ -765,7 +770,7 @@ const ROSTERS = {
 };
 
 // IGRAČ KOLA (photo = slika igrača kao data:image/... ili putanja do fajla; prazno = dres)
-if (!DEMO) PLAYER_OF_ROUND = { round:2, name:"Nikola Pantović", team:"kvark", goals:6, photo:"img/igrac-kola-2.jpg", pos:"72% 60%" };
+if (!DEMO) PLAYER_OF_ROUND = { round:3, name:"Stefan Radić „Bekele”", team:"koorman", goals:1, photo:"img/igrac-kola-3.jpg", pos:"center 25%", note:"Gol sa pola terena pod rašlje za pobedu 2:1 protiv MSD-a." };
 
 // CRVENI KARTONI – crveni karton = suspenzija 1 kolo (igrač ne igra sledeće kolo)
 const RED_CARDS = [
@@ -1037,7 +1042,7 @@ function renderStats(){
     const pic = r.photo ? `<img class="photo big" src="${r.photo}" alt="${r.name}" style="object-position:${r.pos||"center 30%"}">` : `<div class="jersey">${jersey(rt, r.number ?? "")}</div>`;
     $("#pokr").innerHTML = `<h3>Igrač ${r.round}. kola <span class="tag">Kostobrani</span></h3>
       <div class="pokr">${pic}
-        <div class="who"><b>${r.name}</b><span>${rt.name}</span></div>
+        <div class="who"><b>${r.name}</b><span>${rt.name}</span>${r.note ? `<p class="note">${r.note}</p>` : ""}</div>
         <div class="line">${r.goals!=null ? `<span><b>${r.goals}</b> ${r.goals===1?"gol":"gola"}</span>` : ""}${r.assists!=null ? `<span><b>${r.assists}</b> asist.</span>` : ""}${m ? `<span>${T[pair[0]].short} <b>${m[2]}:${m[3]}</b> ${T[pair[1]].short}</span>` : ""}</div>
       </div>`;
   }
@@ -1093,7 +1098,7 @@ function renderNews(){
       ${r.photo ? "" : `<div class="potr-no">${(r.number ?? "")}</div>`}
       <div class="m"><span class="tag">Igrač ${r.round}. kola</span></div>
       <h3>${r.name}</h3>
-      <div class="potr-club">${badge(t)}<span>${t.name}</span></div>
+      <div class="potr-club">${badge(t)}<span>${t.name}</span></div>${r.note ? `<p class="potr-note">${r.note}</p>` : ""}
       <div class="potr-stats">${r.goals!=null?`<div><b>${r.goals}</b><small>${r.goals===1?"gol":"gola"}</small></div>`:""}${m?`<div><b>${m[2]}:${m[3]}</b><small>${T[pair[0]].short} – ${T[pair[1]].short}</small></div>`:""}</div>
     </article>`;
   }
